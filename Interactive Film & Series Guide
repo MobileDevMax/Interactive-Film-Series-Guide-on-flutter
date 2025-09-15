@@ -1,0 +1,97 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class Movie {
+  final String title;
+  final String description;
+  final String imageUrl;
+
+  Movie({required this.title, required this.description, required this.imageUrl});
+}
+
+class MyApp extends StatelessWidget {
+  final List<Movie> movies = [
+    Movie(
+      title: 'Inception',
+      description: 'A multi-layered thriller about entering dreams.',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/en/7/7f/Inception_ver3.jpg',
+    ),
+    Movie(
+      title: 'Breaking Bad',
+      description: 'The story of a chemistry teacher turned drug lord.',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/en/6/61/Breaking_Bad_title_card.png',
+    ),
+    Movie(
+      title: 'Stranger Things',
+      description: 'A mysterious series about a missing boy and supernatural events.',
+      imageUrl: 'https://upload.wikimedia.org/wikipedia/ru/3/38/Stranger_Things_logo.png',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Interactive Film & Series Guide',
+      theme: ThemeData(primarySwatch: Colors.blue),
+      home: MovieListScreen(movies: movies),
+    );
+  }
+}
+
+class MovieListScreen extends StatelessWidget {
+  final List<Movie> movies;
+
+  MovieListScreen({required this.movies});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Movies & Series')),
+      body: ListView.builder(
+        itemCount: movies.length,
+        itemBuilder: (context, index) {
+          final movie = movies[index];
+          return ListTile(
+            leading: Image.network(movie.imageUrl, width: 50, fit: BoxFit.cover),
+            title: Text(movie.title),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => MovieDetailScreen(movie: movie),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class MovieDetailScreen extends StatelessWidget {
+  final Movie movie;
+
+  MovieDetailScreen({required this.movie});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(movie.title)),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            Image.network(movie.imageUrl),
+            SizedBox(height: 20),
+            Text(
+              movie.description,
+              style: TextStyle(fontSize: 16),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
